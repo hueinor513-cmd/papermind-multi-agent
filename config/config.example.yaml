@@ -1,0 +1,66 @@
+# PaperMind Configuration
+# Copy this file to config.yaml and fill in your API keys
+
+llm:
+  model: "mimo-7b"  # Options: mimo-7b, deepseek-r1, gpt-4, claude-3
+  api_base: "http://localhost:8000/v1"
+  api_key: "your-api-key-here"
+  temperature: 0.7
+  max_tokens: 4096
+  timeout: 60
+
+agents:
+  max_concurrent: 4
+  timeout_seconds: 120
+  max_iterations: 10
+  retry_on_failure: true
+  max_retries: 3
+
+knowledge_graph:
+  backend: "memory"  # Options: memory, neo4j
+  neo4j_uri: "bolt://localhost:7687"
+  neo4j_user: "neo4j"
+  neo4j_password: ""
+  max_nodes: 10000
+  max_edges: 50000
+
+vector_db:
+  backend: "faiss"  # Options: faiss, milvus
+  embedding_model: "all-MiniLM-L6-v2"
+  embedding_dim: 384
+  index_type: "IVFFlat"
+  nprobe: 10
+
+search:
+  sources:
+    - arxiv
+    - semantic_scholar
+    - pubmed
+    - dblp
+    - crossref
+  max_results_per_source: 20
+  rate_limit_per_second: 2
+  timeout_per_source: 30
+
+reasoning:
+  bayesian:
+    default_prior: 0.5
+    min_evidence_for_update: 1
+    confidence_threshold: 0.7
+  analogy:
+    min_systematicity: 0.3
+    max_analogies: 5
+  causal:
+    max_path_length: 5
+    confidence_threshold: 0.6
+
+output:
+  format: "json"  # Options: json, markdown, html
+  include_reasoning_chain: true
+  include_knowledge_graph: true
+  max_hypotheses: 10
+
+logging:
+  level: "INFO"
+  file: "logs/papermind.log"
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
